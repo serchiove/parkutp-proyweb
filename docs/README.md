@@ -2,7 +2,14 @@
 
 Guías y evidencias del proyecto. Para instalar y ejecutar la aplicación, consulta el [README principal](../README.md).
 
-## Gestión de estacionamientos
+## Entrega final
+
+- [Resultados y evidencias de la semana 18](final/CIERRE-SEMANA18.md)
+- [Repetir las pruebas en una base separada](final/REPRODUCIR.md)
+- [Evidencia histórica de TDD](final/TDD.md)
+- [Recorrido y preguntas para la defensa](final/DEFENSA.md)
+
+## Guías y evidencias de los módulos
 
 - [Estado y verificación del avance 3](CIERRE-APF3.md)
 - [Sedes y Estacionamientos](melissa/LEEME-MELISSA.md)

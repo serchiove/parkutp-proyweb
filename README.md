@@ -123,7 +123,7 @@ La sesión se conserva en `sessionStorage`: **recargar la pestaña mantiene el a
 | API | Java 21 y Spring Boot 3.2.5 | Reglas de negocio, validaciones y endpoints REST. |
 | Seguridad | Spring Security y JWT | Autenticación y autorización. |
 | Persistencia | JPA/Hibernate y PostgreSQL | Entidades, consultas y transacciones. |
-| Entorno local | Docker Compose | Backend y base de datos con volumen persistente. |
+| Entorno local | Docker Compose | Angular, backend y PostgreSQL con volumen persistente. |
 | Pruebas de interfaz | Playwright | Recorridos con API simulada y real. |
 
 ```text
@@ -142,7 +142,7 @@ parkutp-proyweb/
 └── README.md                 Guía principal del proyecto
 ```
 
-Las vistas JSP/JSF del avance anterior se conservan en el backend. La interfaz principal del avance 3 es Angular.
+Angular es la interfaz principal de la entrega. El backend también conserva las vistas JSP/JSF de los avances anteriores.
 
 ## Inicio local
 
@@ -181,20 +181,24 @@ El script solicita la contraseña demo y genera la configuración local. `.env` 
 
 | Variable | Uso |
 |:---|:---|
-| `WEB_PORT` | Puerto del backend; por defecto 8081. |
+| `WEB_PORT` | Puerto publicado del backend. Mantén `8081` para usar la configuración actual de Angular y Postman. |
 | `DB_PASSWORD` | Contraseña de PostgreSQL. |
 | `JWT_SECRET` | Clave de firma de tokens. |
 | `DEMO_PASSWORD` | Contraseña inicial de las cuentas de demostración. |
-| `CORS_ORIGENES` | Orígenes de Angular separados por comas: `http://localhost:4200,http://127.0.0.1:4200`. El segundo corresponde al enlace de puerto de Docker Desktop. |
+| `CORS_ORIGENES` | Orígenes desde los que el navegador puede llamar a la API. Para usar ambas direcciones locales, incluye `http://localhost:4200,http://127.0.0.1:4200`. |
+
+Si actualizaste una instalación anterior, conserva sus credenciales. Revisa la línea `CORS_ORIGENES` del `.env` existente y agrega `http://127.0.0.1:4200` si falta. El valor del `.env` tiene prioridad sobre el valor predeterminado de Compose.
 
 ### 3. Iniciar Angular, backend y base de datos
 
 ```powershell
-docker compose up -d --build
+docker compose up -d --build --wait
 docker compose ps
 ```
 
 La primera ejecución construye las imágenes y crea los tres contenedores del grupo `parkutp`. Después, en Docker Desktop → **Containers**, los botones **Start** y **Stop** de la fila del grupo permiten encender o apagar todo el proyecto. Esperar a que los servicios estén saludables antes de iniciar sesión.
+
+El 30/11/2026 se verificó este arranque con los tres servicios saludables y se comprobó el inicio de sesión y la recarga de la pantalla de Operación desde ambas direcciones de Angular.
 
 ### 4. Trabajar en las interfaces
 
@@ -217,7 +221,7 @@ npm.cmd start
 
 | Servicio | Dirección |
 |:---|:---|
-| **Aplicación Angular** | http://localhost:4200 |
+| **Aplicación Angular** | [localhost:4200](http://localhost:4200) o [127.0.0.1:4200](http://127.0.0.1:4200) |
 | API REST | http://localhost:8081/api |
 | Interfaz anterior | http://localhost:8081/login |
 
@@ -230,6 +234,8 @@ docker compose stop
 ```
 
 Los datos permanecen en el volumen de PostgreSQL. Si se eligió Angular fuera de Docker, detener también su terminal con `Ctrl+C`.
+
+Para abrir la base de esta copia local en pgAdmin, usa `127.0.0.1`, puerto `5433`, base y usuario `parkutp`, y el valor de `DB_PASSWORD` de tu `.env`. El puerto solo escucha en este equipo.
 
 ## Pruebas y evidencias
 
@@ -273,7 +279,7 @@ npm.cmd test
 
 El comando compila y ejecuta los cinco recorridos simulados, incluida la autorización de rutas y la vista móvil. Para verificar solo los permisos de las pantallas, ejecutar `npm.cmd run test:roles`: comprueba los tres roles, URLs directas, retorno desde login, recarga y controles de movimientos. El 29/11/2026 sus 15 comprobaciones pasaron; esta prueba utiliza API simulada y no certifica la autorización del servidor.
 
-**Mejora móvil del 30/11/2026:** `npm.cmd run test:movil` compila y comprueba las seis pantallas a 320, 360, 390, 768 y 1440 píxeles. Los 30 recorridos verifican ausencia de desbordamiento de la página, navegación identificable y, en las pantallas autenticadas, primer Tab para saltar al contenido y desplazamiento de tablas con teclado. Pasaron junto a las 58 comprobaciones simuladas anteriores. Se centralizaron los estilos compartidos sin cambiar los límites de compilación: quedan dos advertencias de presupuesto CSS, en login y estructura principal. Estas comprobaciones no equivalen a una auditoría completa de accesibilidad ni prueban PostgreSQL.
+**Verificación del frontend del 30/11/2026 (`9e12ad9`):** `npm.cmd test` aprobó las 58 comprobaciones de administración, formularios, operación y permisos, más los 30 recorridos de ancho y teclado con API simulada. Para repetir solo los recorridos de interfaz, usa `npm.cmd run test:movil`, que comprueba seis pantallas con anchos de 320, 360, 390, 768 y 1440 píxeles.
 
 Playwright se instala con `npm ci`; Windows utiliza Edge. En otros entornos, configurar `PLAYWRIGHT_CHANNEL` o instalar Chromium mediante `npx playwright install chromium`.
 

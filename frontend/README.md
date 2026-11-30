@@ -1,10 +1,10 @@
 # ParkUTP: frontend Angular
 
-Interfaz del avance 3 integrada con Spring Boot y PostgreSQL. Verificada con Node 24 y Microsoft Edge en Windows.
+Interfaz de ParkUTP integrada con Spring Boot y PostgreSQL. El [README principal](../README.md#inicio-local) explica cómo iniciar los tres servicios con Docker Compose. Esta guía cubre el trabajo con Angular desde la terminal.
 
 ## Inicio
 
-Con el backend disponible en http://localhost:8081, ejecutar desde frontend:
+Si Angular ya está en Docker, ejecuta `docker compose stop frontend` desde la raíz para liberar el puerto 4200. Con el backend disponible en http://localhost:8081, ejecuta desde `frontend`:
 
 ```powershell
 npm.cmd ci
@@ -35,4 +35,4 @@ No ejecutar dos servidores en el mismo puerto. Los recorridos actualizan imágen
 
 ## Compilación
 
-`npm.cmd run build` genera dist/frontend/browser. Todas las suites utilizan esa salida. Las advertencias del presupuesto CSS se documentan en el cierre APF3.
+`npm.cmd run build` genera `dist/frontend/browser`. Los recorridos de Playwright utilizan esa salida. Consulta el [README principal](../README.md#pruebas-y-evidencias) para ver los resultados vigentes.
