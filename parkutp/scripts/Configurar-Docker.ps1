@@ -21,7 +21,7 @@ $configuration = @(
     "DB_PASSWORD='$(New-RandomKey)'"
     "JWT_SECRET='$(New-RandomKey)'"
     "DEMO_PASSWORD='$escapedPassword'"
-    'CORS_ORIGENES=http://localhost:4200'
+    'CORS_ORIGENES=http://localhost:4200,http://127.0.0.1:4200'
 ) -join "`n"
 [System.IO.File]::WriteAllText($configurationPath, $configuration + "`n", [System.Text.UTF8Encoding]::new($false))
 $webPassword = $null
