@@ -51,7 +51,7 @@
   @else if (cargaCorrecta() && !registros().length) { <p>No hay sedes registradas.</p> }
   @else if (!cargaCorrecta()) { <p>No se pudo actualizar el listado. Puedes volver a intentarlo.</p> }
   @if (!cargando() && cargaCorrecta() && registros().length) {
-    <div class="table-wrap"><table>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Sedes registradas, tabla desplazable horizontalmente"><table>
       <thead><tr><th scope="col">Código</th><th scope="col">Nombre</th>@if (esAdmin()) { <th scope="col">Acciones</th> }</tr></thead>
       <tbody>@for (sede of registros(); track sede.id) {
         <tr><td>{{ sede.id }}</td><td class="name">{{ sede.nombre }}</td>

@@ -1,6 +1,7 @@
+<a class="skip-link" href="#contenido-principal" (click)="$event.preventDefault(); contenido.focus(); contenido.scrollIntoView()">Saltar al contenido</a>
 <div class="app-layout">
   <aside class="sidebar">
-    <a class="brand" routerLink="/">
+    <a class="brand" routerLink="/" aria-label="ParkUTP, inicio">
       <img class="brand-mark" src="/parkutp-symbol.svg" alt="">
       <span class="brand-name">Park<span>UTP</span><small>GESTIÓN DE ESTACIONAMIENTOS</small></span>
     </a>
@@ -8,7 +9,7 @@
     <div class="nav-caption">MENÚ PRINCIPAL</div>
     <nav aria-label="Navegación principal">
       @for (item of navigation(); track item.path) {
-        <a class="nav-link" [routerLink]="item.path" routerLinkActive="active"><span class="nav-icon">{{ item.icon }}</span>{{ item.label }}</a>
+        <a class="nav-link" [routerLink]="item.path" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">{{ item.icon }}</span><span>{{ item.label }}</span></a>
       }
     </nav>
 
@@ -35,7 +36,7 @@
       </div>
     </header>
 
-    <main class="page-content"><router-outlet /></main>
+    <main #contenido class="page-content" id="contenido-principal" tabindex="-1"><router-outlet /></main>
     <footer class="workspace-footer"><span class="footer-brand">ParkUTP</span><span>·</span> Sistema de gestión de estacionamientos</footer>
   </section>
 </div>

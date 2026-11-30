@@ -1,3 +1,4 @@
+@use './app/shared/styles/parking-ui';
 @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Michroma&display=swap');
 
 :root {
@@ -36,7 +37,14 @@ button, input, select, textarea { font: inherit; }
 a { color: inherit; }
 ::selection { background: var(--utp-red); color: #fff; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 3px solid rgb(228 0 43 / 35%); outline-offset: 3px;
+  outline: 3px solid #b80022; outline-offset: 3px;
+}
+.sidebar a:focus-visible { outline-color: #fff; }
+.skip-link { position: fixed; top: 8px; left: 12px; z-index: 100; padding: 12px 16px; border-radius: 8px; background: #fff; color: #b80022; font-weight: 700; transform: translateY(-160%); }
+.skip-link:focus { transform: translateY(0); }
+.table-wrap:focus-visible { outline: 3px solid #b80022; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb { background: #cfd3d8; border-radius: 10px; border: 2px solid var(--utp-bg); }

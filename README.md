@@ -258,7 +258,9 @@ Desde `frontend`:
 npm.cmd test
 ```
 
-El comando compila y ejecuta los cuatro recorridos simulados, incluida la autorización de rutas. Para verificar solo los permisos de las pantallas, ejecutar `npm.cmd run test:roles`: comprueba los tres roles, URLs directas, retorno desde login, recarga y controles de movimientos. El 29/11/2026 sus 15 comprobaciones pasaron; esta prueba utiliza API simulada y no certifica la autorización del servidor.
+El comando compila y ejecuta los cinco recorridos simulados, incluida la autorización de rutas y la vista móvil. Para verificar solo los permisos de las pantallas, ejecutar `npm.cmd run test:roles`: comprueba los tres roles, URLs directas, retorno desde login, recarga y controles de movimientos. El 29/11/2026 sus 15 comprobaciones pasaron; esta prueba utiliza API simulada y no certifica la autorización del servidor.
+
+**Mejora móvil del 30/11/2026:** `npm.cmd run test:movil` compila y comprueba las seis pantallas a 320, 360, 390, 768 y 1440 píxeles. Los 30 recorridos verifican ausencia de desbordamiento de la página, navegación identificable y, en las pantallas autenticadas, primer Tab para saltar al contenido y desplazamiento de tablas con teclado. Pasaron junto a las 58 comprobaciones simuladas anteriores. Se centralizaron los estilos compartidos sin cambiar los límites de compilación: quedan dos advertencias de presupuesto CSS, en login y estructura principal. Estas comprobaciones no equivalen a una auditoría completa de accesibilidad ni prueban PostgreSQL.
 
 Playwright se instala con `npm ci`; Windows utiliza Edge. En otros entornos, configurar `PLAYWRIGHT_CHANNEL` o instalar Chromium mediante `npx playwright install chromium`.
 

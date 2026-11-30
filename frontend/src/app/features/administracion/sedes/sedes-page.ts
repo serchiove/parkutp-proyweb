@@ -5,6 +5,7 @@ import { AvisoCambios } from '../shared/aviso-cambios';
 import { CrudPage } from '../shared/crud-page';
 
 @Component({
+  host: { class: 'parking-ui' },
   selector: 'app-sedes-page', imports: [ReactiveFormsModule, AvisoCambios],
   templateUrl: './sedes-page.html', styleUrl: '../shared/administracion.scss',
 })
