@@ -1,5 +1,7 @@
 # Cierre de integración APF3
 
+> Registro histórico. La revisión actual, incluida la suite Java y la persistencia tras reinicio, está en [Cierre de semana 18](final/CIERRE-SEMANA18.md).
+
 Revisión local del 17 de noviembre de 2026, sobre main dd81e99 y las correcciones de esta entrega.
 
 ## Alcance implementado

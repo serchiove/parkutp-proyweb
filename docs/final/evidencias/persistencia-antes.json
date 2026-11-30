@@ -1,0 +1,59 @@
+{
+  "estacionamiento": {
+    "id": 1,
+    "sedeId": "RIC-MX2OR8GK",
+    "sedeNombre": "Pruebas Ricardo MX2OR8GK",
+    "nombre": "Zona Ricardo MX2OR8GK",
+    "capacidad": 5,
+    "activo": true,
+    "ocupados": 0,
+    "disponibles": 5,
+    "porcentaje": 0
+  },
+  "movimientos": [
+    {
+      "id": 4,
+      "eventoId": "43ef00f9-fb52-4f58-bb6d-32b568c13005",
+      "estacionamientoId": 1,
+      "accesoId": 3,
+      "tipo": "SALIDA",
+      "origen": "MANUAL",
+      "placa": null,
+      "registradoEn": "2026-11-30T03:05:48.371423Z",
+      "fechaTexto": "29/11/2026 22:05:48"
+    },
+    {
+      "id": 3,
+      "eventoId": "caf1d656-dab2-4c9d-9236-19f290f8252f",
+      "estacionamientoId": 1,
+      "accesoId": 1,
+      "tipo": "ENTRADA",
+      "origen": "MANUAL",
+      "placa": null,
+      "registradoEn": "2026-11-30T03:05:48.194711Z",
+      "fechaTexto": "29/11/2026 22:05:48"
+    },
+    {
+      "id": 2,
+      "eventoId": "847aaa3c-865d-4dbc-989d-886460929e18",
+      "estacionamientoId": 1,
+      "accesoId": 3,
+      "tipo": "SALIDA",
+      "origen": "MANUAL",
+      "placa": "RIC-123",
+      "registradoEn": "2026-11-30T03:05:45.712073Z",
+      "fechaTexto": "29/11/2026 22:05:45"
+    },
+    {
+      "id": 1,
+      "eventoId": "bd2693ce-6350-469c-923b-6f523779bb39",
+      "estacionamientoId": 1,
+      "accesoId": 1,
+      "tipo": "ENTRADA",
+      "origen": "MANUAL",
+      "placa": "RIC-123",
+      "registradoEn": "2026-11-30T03:05:45.173262Z",
+      "fechaTexto": "29/11/2026 22:05:45"
+    }
+  ]
+}

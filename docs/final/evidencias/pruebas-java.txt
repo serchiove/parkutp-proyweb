@@ -1,0 +1,28 @@
+-------------------------------------------------------------------------------
+Test set: com.utp.parkutp.FormularioEstacionamientoTest
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.382 s -- in com.utp.parkutp.FormularioEstacionamientoTest
+-------------------------------------------------------------------------------
+Test set: com.utp.parkutp.HistorialApiTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.487 s -- in com.utp.parkutp.HistorialApiTest
+-------------------------------------------------------------------------------
+Test set: com.utp.parkutp.MovimientoRepositoryTest
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 22.88 s -- in com.utp.parkutp.MovimientoRepositoryTest
+-------------------------------------------------------------------------------
+Test set: com.utp.parkutp.ParkutpIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 32, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.61 s -- in com.utp.parkutp.ParkutpIntegrationTest
+-------------------------------------------------------------------------------
+Test set: com.utp.parkutp.SeguridadApiIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.698 s -- in com.utp.parkutp.SeguridadApiIntegrationTest
+-------------------------------------------------------------------------------
+Test set: com.utp.parkutp.SeguridadWebIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.273 s -- in com.utp.parkutp.SeguridadWebIntegrationTest
+-------------------------------------------------------------------------------
+Test set: com.utp.parkutp.ValidacionDtoTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.042 s -- in com.utp.parkutp.ValidacionDtoTest

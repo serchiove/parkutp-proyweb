@@ -6,7 +6,7 @@
 
 ### Gestión de estacionamientos universitarios
 
-**Desarrollo Web Integrado · Avance 3**
+**Desarrollo Web Integrado · Entrega final — Semana 18**
 
 Angular · Spring Boot · PostgreSQL
 
@@ -21,6 +21,8 @@ Angular · Spring Boot · PostgreSQL
 ParkUTP permite administrar sedes y estacionamientos, registrar ingresos y salidas y consultar el aforo y el historial desde una interfaz web con permisos por rol.
 
 La aplicación conecta **Angular con una API REST de Spring Boot y PostgreSQL**. Los registros mostrados son datos de demostración: no representan capacidades ni movimientos institucionales reales.
+
+**Revisión técnica del 29/11/2026:** 72 pruebas Java, 58 comprobaciones del frontend con API simulada, recorridos con PostgreSQL real y 32 solicitudes Postman/Newman con 38 aserciones aprobadas. [Cierre y límites](docs/final/CIERRE-SEMANA18.md) · [Reproducir la revisión](docs/final/REPRODUCIR.md) · [Preparar la defensa](docs/final/DEFENSA.md).
 
 ![Operación y disponibilidad del estacionamiento](docs/ricardo/evidencias/api-real/02-ingreso-aforo.png)
 
@@ -218,7 +220,23 @@ Los datos permanecen en el volumen de PostgreSQL.
 
 ## Pruebas y evidencias
 
-### Resultados documentados
+### Resultados de la revisión final — 29/11/2026
+
+| Verificación | Resultado |
+|:---|:---|
+| Java 21 y base PostgreSQL exclusiva | 72 aprobadas, ninguna omitida |
+| Angular con API simulada | 58 aprobadas: 14 administración, 4 formularios, 25 operación y 15 roles |
+| Operación con API real | 14 aprobadas |
+| Administración con API real | CRUD y conflicto 409 comprobados |
+| Rutas y permisos con API real | 25 aprobadas |
+| Colecciones Postman mediante Newman | 32 solicitudes y 38 aserciones, sin fallos |
+| Reinicio de PostgreSQL y Spring Boot | Aforo e historial conservados |
+| JavaScript de interfaz anterior | 10 aprobadas |
+| Auditoría npm | Cero vulnerabilidades reportadas |
+
+Informes, capturas y límites en [Cierre de semana 18](docs/final/CIERRE-SEMANA18.md). La interfaz gráfica de Postman no se utilizó para estos resultados. El PPT se mantiene pendiente por decisión del equipo.
+
+### Resultados históricos del avance 3
 
 | Verificación | Resultado | Fecha |
 |:---|:---|:---|
@@ -230,7 +248,7 @@ Los datos permanecen en el volumen de PostgreSQL.
 | Administración con API real | Crear, editar, validar conflicto y eliminar registros propios: correcto | 17/11/2026 |
 | JavaScript de la interfaz anterior | 10 pruebas aprobadas | 17/11/2026 |
 
-**Las 43 comprobaciones simuladas verifican el frontend.** Los recorridos con API real comprueban la integración con Spring Boot y PostgreSQL. La suite Java y la persistencia después de reiniciar no se volvieron a ejecutar durante el último cierre.
+**Las 43 comprobaciones simuladas de esa fecha verificaban el frontend.** En el cierre final se ampliaron a 58 y se repitieron Java y persistencia, como indica la tabla actual.
 
 ### Ejecutar la verificación del frontend
 
@@ -259,6 +277,7 @@ Requieren backend activo y credenciales demo disponibles localmente. Utilizar un
 
 - `npm.cmd run test:api`: admite `DEMO_PASSWORD` en el entorno o en `.env`. Crea registros identificados con `RIC-` y conserva cuatro movimientos como evidencia.
 - `npm.cmd run test:sedes:api`: requiere `MELISSA_DEMO_PASSWORD`. Crea y elimina exclusivamente sus registros.
+- `npm.cmd run test:roles:api`: requiere `DEMO_PASSWORD`; comprueba rechazos 401/403 y rutas administrativas con sesiones reales. No crea registros.
 
 Para ejecutar el segundo recorrido con el origen CORS habitual de Docker:
 
@@ -311,6 +330,10 @@ Este README es el punto de entrada del proyecto. Las guías técnicas y las evid
 
 | Material | Enlace |
 |:---|:---|
+| Cierre técnico de semana 18 | [Resultados y límites](docs/final/CIERRE-SEMANA18.md) |
+| Entorno separado y Postman | [Reproducción](docs/final/REPRODUCIR.md) |
+| Evidencias históricas de TDD | [Caso y límites](docs/final/TDD.md) |
+| Ensayo y preguntas técnicas | [Defensa](docs/final/DEFENSA.md) |
 | Documentación histórica del avance 2 | [Guía APF2](docs/Guia-APF2.md) |
 | Estado del cierre y límites de verificación | [Cierre APF3](docs/CIERRE-APF3.md) |
 | Sedes y estacionamientos | [Guía de Melissa](docs/melissa/LEEME-MELISSA.md) |

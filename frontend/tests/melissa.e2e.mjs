@@ -163,9 +163,9 @@ try {
   for (const rol of ['OPERADOR', 'CONSULTA']) {
     const sessionData = await session(rol);
     for (const path of ['/sedes', '/estacionamientos']) {
-      await sessionData.go(path);
-      await sessionData.page.getByText('Solo ADMIN', { exact: false }).waitFor();
-      assert.equal(await sessionData.page.locator('form').count(), 0);
+      await sessionData.page.goto(`${base}${path}`);
+      await sessionData.page.waitForURL(rol === 'CONSULTA' ? '**/historial' : '**/operacion');
+      assert.equal(await sessionData.page.getByRole('heading', { name: path === '/sedes' ? 'Sedes' : 'Estacionamientos', exact: true }).count(), 0);
       assert.equal(await sessionData.page.getByRole('button', { name: /^Editar|^Eliminar/ }).count(), 0);
     }
     assert.deepEqual(sessionData.errors, []); await sessionData.context.close();

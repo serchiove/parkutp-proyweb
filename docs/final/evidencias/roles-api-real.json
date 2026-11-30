@@ -1,0 +1,31 @@
+{
+  "fecha": "2026-11-30T03:08:45.181Z",
+  "entorno": "API real, PostgreSQL exclusivo parkutp_review",
+  "resultados": [
+    "operador: POST /api/sedes rechazado con 403",
+    "operador: PUT /api/sedes rechazado con 403",
+    "operador: DELETE /api/sedes rechazado con 403",
+    "operador: POST /api/estacionamientos rechazado con 403",
+    "operador: PUT /api/estacionamientos rechazado con 403",
+    "operador: DELETE /api/estacionamientos rechazado con 403",
+    "operador: POST /api/estacionamientos/999999/accesos rechazado con 403",
+    "operador: PUT /api/estacionamientos/999999/accesos rechazado con 403",
+    "operador: DELETE /api/estacionamientos/999999/accesos rechazado con 403",
+    "operador: movimiento directo devuelve 400 por datos inválidos, sin registrar nada",
+    "operador: URL administrativa /sedes bloqueada con sesión real",
+    "operador: URL administrativa /estacionamientos bloqueada con sesión real",
+    "consulta: POST /api/sedes rechazado con 403",
+    "consulta: PUT /api/sedes rechazado con 403",
+    "consulta: DELETE /api/sedes rechazado con 403",
+    "consulta: POST /api/estacionamientos rechazado con 403",
+    "consulta: PUT /api/estacionamientos rechazado con 403",
+    "consulta: DELETE /api/estacionamientos rechazado con 403",
+    "consulta: POST /api/estacionamientos/999999/accesos rechazado con 403",
+    "consulta: PUT /api/estacionamientos/999999/accesos rechazado con 403",
+    "consulta: DELETE /api/estacionamientos/999999/accesos rechazado con 403",
+    "consulta: movimiento directo devuelve 403 por permiso insuficiente",
+    "consulta: URL administrativa /sedes bloqueada con sesión real",
+    "consulta: URL administrativa /estacionamientos bloqueada con sesión real",
+    "Petición sin JWT rechazada con 401"
+  ]
+}

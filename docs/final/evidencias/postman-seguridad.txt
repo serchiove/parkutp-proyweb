@@ -1,0 +1,63 @@
+newman
+
+ParkUTP - Seguridad APF2
+
+→ Login Admin
+  POST http://localhost:8081/api/auth/login [200 OK, 691B, 123ms]
+  √  HTTP 200
+
+→ Login Operador
+  POST http://localhost:8081/api/auth/login [200 OK, 705B, 82ms]
+  √  HTTP 200
+
+→ Login Consulta
+  POST http://localhost:8081/api/auth/login [200 OK, 705B, 85ms]
+  √  HTTP 200
+
+→ Sin token: 401
+  GET http://localhost:8081/api/sedes [401 Unauthorized, 521B, 10ms]
+  √  HTTP 401
+
+→ ADMIN consulta sedes
+  GET http://localhost:8081/api/sedes [200 OK, 496B, 14ms]
+  √  HTTP 200
+
+→ OPERADOR consulta estacionamientos
+  GET http://localhost:8081/api/estacionamientos [200 OK, 616B, 15ms]
+  √  HTTP 200
+
+→ CONSULTA consulta estacionamientos
+  GET http://localhost:8081/api/estacionamientos [200 OK, 616B, 15ms]
+  √  HTTP 200
+
+→ OPERADOR no crea sedes: 403
+  POST http://localhost:8081/api/sedes [403 Forbidden, 488B, 11ms]
+  √  HTTP 403
+
+→ CONSULTA no registra movimientos: 403
+  POST http://localhost:8081/api/estacionamientos/1/movimientos [403 Forbidden, 488B, 13ms]
+  √  HTTP 403
+
+→ Login incorrecto: 401
+  POST http://localhost:8081/api/auth/login [401 Unauthorized, 484B, 82ms]
+  √  HTTP 401
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                10 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                10 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 0 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                10 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 1170ms                                      │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 1.4kB (approx)                             │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 45ms [min: 10ms, max: 123ms, s.d.: 40ms] │
+└─────────────────────────────────────────────────────────────────┘

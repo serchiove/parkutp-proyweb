@@ -1,0 +1,16 @@
+{
+  "fechaLocal": "2026-11-29",
+  "zonaHoraria": "America/Lima",
+  "baseGit": "cb702a6",
+  "nota": "Resumen de ejecuciones observadas en esta revisión; los informes de Java, Newman y roles reales se conservan aparte.",
+  "java": { "ejecutadas": 72, "fallos": 0, "errores": 0, "omitidas": 0 },
+  "frontendApiSimulada": { "administracion": 14, "cambiosSinGuardar": 4, "operacion": 25, "rutasRoles": 15, "total": 58 },
+  "frontendApiReal": { "operacion": 14, "rutasYPermisos": 25, "administracion": "CRUD y conflicto 409 aprobados, sin errores JavaScript" },
+  "javascriptAnterior": { "ejecutadas": 10, "fallos": 0 },
+  "newman": { "solicitudes": 32, "aserciones": 38, "fallos": 0, "interfazPostmanEjecutada": false },
+  "persistencia": { "reinicioPostgreSQL": true, "reinicioBackend": true, "estacionamiento": 1, "movimientosConservados": 4, "comparacionExacta": true },
+  "instalacionFrontend": { "copiaSinDependencias": true, "npmCi": "correcto", "build": "correcto", "advertenciasCss": 4 },
+  "dockerBuild": { "resultado": "correcto", "utilizoCache": true },
+  "npmAudit": { "vulnerabilidadesReportadas": 0 },
+  "ppt": "Sin modificar, aplazado por el usuario"
+}

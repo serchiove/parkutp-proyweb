@@ -1,5 +1,7 @@
 # Modelo y arquitectura APF2
 
+> Documento histórico del APF2. JWT y roles ya están implementados; Angular es la interfaz principal actual. Para arquitectura vigente, permisos y pruebas, consultar el [README principal](../../README.md) y el [cierre final](../../docs/final/CIERRE-SEMANA18.md). Las menciones a pendientes siguientes describen aquella etapa.
+
 ```mermaid
 erDiagram
  SEDE ||--o{ ESTACIONAMIENTO : contiene

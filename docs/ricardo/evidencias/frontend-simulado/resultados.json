@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-11-18T17:10:10.574Z",
+  "fecha": "2026-11-30T03:05:40.014Z",
   "entorno": "Frontend Angular con API simulada por Playwright; sin PostgreSQL",
   "resultados": [
     "Login original e interceptor: todas las solicitudes protegidas usan el JWT existente.",

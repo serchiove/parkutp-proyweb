@@ -1,0 +1,90 @@
+newman
+
+APF2-ParkUTP
+
+→ 00 Login administrador (configurar demoPassword)
+  POST http://localhost:8081/api/auth/login [200 OK, 691B, 124ms]
+  √  Login correcto
+
+→ 01 Crear sede de prueba
+  POST http://localhost:8081/api/sedes [201 Created, 550B, 28ms]
+  √  HTTP 201
+
+→ 02 Crear estacionamiento
+  POST http://localhost:8081/api/estacionamientos [201 Created, 652B, 34ms]
+  √  HTTP 201
+
+→ 03 Leer estacionamiento
+  GET http://localhost:8081/api/estacionamientos/3 [200 OK, 612B, 17ms]
+  √  HTTP 200
+
+→ 04 Capacidad inválida
+  POST http://localhost:8081/api/estacionamientos [400 Bad Request, 507B, 30ms]
+  √  HTTP 400
+
+→ 05 Actualizar estacionamiento
+  PUT http://localhost:8081/api/estacionamientos/3 [200 OK, 616B, 31ms]
+  √  HTTP 200
+
+→ 06 Entrada simulada
+  POST http://localhost:8081/api/estacionamientos/3/movimientos [200 OK, 661B, 30ms]
+  √  HTTP 200
+
+→ 07 Reenviar mismo evento
+  POST http://localhost:8081/api/estacionamientos/3/movimientos [200 OK, 661B, 26ms]
+  √  HTTP 200
+  √  Mismo movimiento
+
+→ 08 Aforo lleno
+  GET http://localhost:8081/api/estacionamientos/3 [200 OK, 618B, 20ms]
+  √  HTTP 200
+  √  Un solo vehículo
+
+→ 09 Rechazar entrada con lleno
+  POST http://localhost:8081/api/estacionamientos/3/movimientos [409 Conflict, 487B, 21ms]
+  √  HTTP 409
+
+→ 10 Salida simulada
+  POST http://localhost:8081/api/estacionamientos/3/movimientos [200 OK, 660B, 33ms]
+  √  HTTP 200
+
+→ 11 Aforo libre
+  GET http://localhost:8081/api/estacionamientos/3 [200 OK, 616B, 18ms]
+  √  HTTP 200
+  √  Disponible
+
+→ 12 Conservar historial
+  DELETE http://localhost:8081/api/estacionamientos/3 [409 Conflict, 518B, 17ms]
+  √  HTTP 409
+
+→ 13 Crear zona temporal
+  POST http://localhost:8081/api/estacionamientos [201 Created, 656B, 28ms]
+  √  HTTP 201
+
+→ 14 Eliminar zona sin historial
+  DELETE http://localhost:8081/api/estacionamientos/4 [204 No Content, 371B, 23ms]
+  √  HTTP 204
+
+→ 15 Consultar zona eliminada
+  GET http://localhost:8081/api/estacionamientos/4 [404 Not Found, 486B, 14ms]
+  √  HTTP 404
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                16 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                16 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 2 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                19 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 1643ms                                      │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 2.31kB (approx)                            │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 30ms [min: 14ms, max: 124ms, s.d.: 24ms] │
+└─────────────────────────────────────────────────────────────────┘

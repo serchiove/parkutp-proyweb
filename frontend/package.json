@@ -9,6 +9,7 @@
     "test": "npm run build && npm run test:e2e",
     "test:e2e": "node tests/melissa.e2e.mjs && node tests/cambios-sin-guardar.e2e.mjs && node tests/ricardo.e2e.mjs && node tests/roles.e2e.mjs",
     "test:roles": "npm run build && node tests/roles.e2e.mjs",
+    "test:roles:api": "node tests/roles.real.e2e.mjs",
     "test:api": "node tests/ricardo.real.e2e.mjs",
     "test:sedes:api": "node tests/melissa.real.e2e.mjs"
   },
