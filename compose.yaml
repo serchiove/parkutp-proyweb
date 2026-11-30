@@ -27,10 +27,28 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:?Configura DB_PASSWORD}
       JWT_SECRET: ${JWT_SECRET:?Configura JWT_SECRET}
       DEMO_PASSWORD: ${DEMO_PASSWORD:?Configura DEMO_PASSWORD}
-      CORS_ORIGENES: ${CORS_ORIGENES:-http://localhost:4200}
+      CORS_ORIGENES: ${CORS_ORIGENES:-http://localhost:4200,http://127.0.0.1:4200}
     depends_on:
       db:
         condition: service_healthy
+    restart: unless-stopped
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    image: parkutp-frontend:dev
+    init: true
+    ports:
+      - "127.0.0.1:4200:4200"
+    volumes:
+      - ./frontend/src:/app/src:ro
+      - ./frontend/public:/app/public:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4200').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 90s
     restart: unless-stopped
 volumes:
   postgres_data:

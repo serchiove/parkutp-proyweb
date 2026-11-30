@@ -149,8 +149,8 @@ Las vistas JSP/JSF del avance anterior se conservan en el backend. La interfaz p
 ### Requisitos
 
 - Git y Docker Desktop iniciado.
-- Node.js compatible con Angular 22; el entorno local se verificó con Node 24.
-- npm y Microsoft Edge para los recorridos de pruebas en Windows.
+- Node.js compatible con Angular 22 y npm si se ejecuta Angular o sus pruebas fuera de Docker; el entorno local se verificó con Node 24.
+- Microsoft Edge para los recorridos de pruebas en Windows.
 - Java 21 si se ejecuta el backend fuera de Docker.
 
 ### 1. Abrir el proyecto
@@ -185,18 +185,31 @@ El script solicita la contraseña demo y genera la configuración local. `.env` 
 | `DB_PASSWORD` | Contraseña de PostgreSQL. |
 | `JWT_SECRET` | Clave de firma de tokens. |
 | `DEMO_PASSWORD` | Contraseña inicial de las cuentas de demostración. |
-| `CORS_ORIGENES` | Origen permitido para Angular, normalmente `http://localhost:4200`. |
+| `CORS_ORIGENES` | Orígenes de Angular separados por comas: `http://localhost:4200,http://127.0.0.1:4200`. El segundo corresponde al enlace de puerto de Docker Desktop. |
 
-### 3. Iniciar backend y base de datos
+### 3. Iniciar Angular, backend y base de datos
 
 ```powershell
 docker compose up -d --build
 docker compose ps
 ```
 
-### 4. Iniciar Angular
+La primera ejecución construye las imágenes y crea los tres contenedores del grupo `parkutp`. Después, en Docker Desktop → **Containers**, los botones **Start** y **Stop** de la fila del grupo permiten encender o apagar todo el proyecto. Esperar a que los servicios estén saludables antes de iniciar sesión.
+
+### 4. Trabajar en las interfaces
+
+Abrir http://localhost:4200 y editar los archivos de `frontend/src` o `frontend/public` desde VS Code. Angular detecta los cambios mediante sondeo y recarga la interfaz. No hace falta iniciar `npm start` en otra terminal ni reconstruir la imagen por cada cambio de HTML, TypeScript o SCSS. El frontend usa un servidor de desarrollo local, no un despliegue de producción.
+
+Si cambian las dependencias (`package.json` o `package-lock.json`) o la configuración de Angular, reconstruir únicamente el frontend desde la raíz:
 
 ```powershell
+docker compose up -d --build frontend
+```
+
+Para ejecutar Angular fuera de Docker de manera alternativa, detener primero su contenedor para liberar el puerto 4200:
+
+```powershell
+docker compose stop frontend
 cd frontend
 npm.cmd ci
 npm.cmd start
@@ -210,13 +223,13 @@ npm.cmd start
 
 ### 5. Detener el proyecto
 
-En la terminal de Angular, presionar `Ctrl+C`. Desde la raíz del repositorio:
+Usar **Stop** en la fila del grupo `parkutp` en Docker Desktop, o ejecutar desde la raíz:
 
 ```powershell
 docker compose stop
 ```
 
-Los datos permanecen en el volumen de PostgreSQL.
+Los datos permanecen en el volumen de PostgreSQL. Si se eligió Angular fuera de Docker, detener también su terminal con `Ctrl+C`.
 
 ## Pruebas y evidencias
 
