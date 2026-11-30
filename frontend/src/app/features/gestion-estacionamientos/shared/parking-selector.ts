@@ -3,6 +3,7 @@ import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
 import { ParkingContext } from './parking-context';
 
 @Component({
+  host: { class: 'parking-ui' },
   selector: 'app-parking-selector',
   imports: [RouterLink, RouterLinkActive],
   template: `

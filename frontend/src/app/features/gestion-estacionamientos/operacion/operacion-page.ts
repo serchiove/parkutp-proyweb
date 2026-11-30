@@ -8,6 +8,7 @@ import { ParkingSelector } from '../shared/parking-selector';
 import { PendingMovement } from '../shared/pending-movement';
 
 @Component({
+  host: { class: 'parking-ui' },
   selector: 'app-operacion-page',
   imports: [ReactiveFormsModule, ParkingSelector],
   providers: [ParkingContext, PendingMovement],

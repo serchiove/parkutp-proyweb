@@ -7,6 +7,7 @@ import { ParkingContext } from '../shared/parking-context';
 import { ParkingSelector } from '../shared/parking-selector';
 
 @Component({
+  host: { class: 'parking-ui' },
   selector: 'app-historial-page',
   imports: [ReactiveFormsModule, ParkingSelector],
   providers: [ParkingContext],

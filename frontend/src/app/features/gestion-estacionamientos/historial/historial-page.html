@@ -35,7 +35,7 @@
     @else if (!error() && !movimientos().length) { <p role="status">No hay movimientos para los filtros seleccionados.</p> }
     @if (movimientos().length >= 50) { <p class="notice">Se alcanzó el límite de 50 resultados. Precisa los filtros para consultar otros movimientos.</p> }
     @if (movimientos().length) {
-      <div class="table-wrap"><table>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Movimientos recientes, tabla desplazable horizontalmente"><table>
         <thead><tr><th scope="col">ID</th><th scope="col">Fecha y hora (Perú)</th><th scope="col">Placa</th><th scope="col">Tipo</th><th scope="col">Origen</th><th scope="col">Acceso</th></tr></thead>
         <tbody>@for (m of movimientos(); track m.id) {
           <tr><td>{{ m.id }}</td><td>{{ fechaLima(m.registradoEn) }}</td><td class="plate-cell">{{ m.placa || 'Sin placa' }}</td><td><span class="movement-badge" [class.exit]="m.tipo === 'SALIDA'">{{ m.tipo === 'ENTRADA' ? 'Entrada' : 'Salida' }}</span></td><td>{{ m.origen }}</td><td>{{ m.accesoId }}</td></tr>
