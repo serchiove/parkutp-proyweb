@@ -102,11 +102,14 @@ La vista permite consultar aforo sin mostrar controles para registrar movimiento
 | Acción | ADMIN | OPERADOR | CONSULTA |
 |:---|:---:|:---:|:---:|
 | Administrar sedes y estacionamientos | Sí | No | No |
+| Abrir las pantallas Sedes y Estacionamientos por URL | Sí | No | No |
 | Administrar accesos | Sí | No | No |
 | Registrar ingresos y salidas | Sí | Sí | No |
 | Consultar accesos, aforo e historial | Sí | Sí | Sí |
 
 Las cuentas de demostración son `admin`, `operador` y `consulta`. La contraseña se configura localmente mediante `DEMO_PASSWORD` y no se publica en el repositorio.
+
+Las rutas administrativas comprueban el rol también al escribir la URL o regresar desde el login. Un usuario sin permiso vuelve a su pantalla inicial. Los datos de estacionamientos siguen disponibles para los selectores de aforo e historial; el backend restringe las escrituras a ADMIN y los movimientos a ADMIN u OPERADOR.
 
 La sesión se conserva en `sessionStorage`: **recargar la pestaña mantiene el acceso**. Cerrar sesión o recibir una respuesta 401 de la API elimina la sesión almacenada. La API valida el JWT y decide los permisos efectivos.
 
@@ -237,7 +240,9 @@ Desde `frontend`:
 npm.cmd test
 ```
 
-El comando compila y ejecuta los tres recorridos simulados. Playwright se instala con `npm ci`; Windows utiliza Edge. En otros entornos, configurar `PLAYWRIGHT_CHANNEL` o instalar Chromium mediante `npx playwright install chromium`.
+El comando compila y ejecuta los cuatro recorridos simulados, incluida la autorización de rutas. Para verificar solo los permisos de las pantallas, ejecutar `npm.cmd run test:roles`: comprueba los tres roles, URLs directas, retorno desde login, recarga y controles de movimientos. El 29/11/2026 sus 15 comprobaciones pasaron; esta prueba utiliza API simulada y no certifica la autorización del servidor.
+
+Playwright se instala con `npm ci`; Windows utiliza Edge. En otros entornos, configurar `PLAYWRIGHT_CHANNEL` o instalar Chromium mediante `npx playwright install chromium`.
 
 Para compilar sin ejecutar los recorridos:
 
